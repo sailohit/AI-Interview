@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-white antialiased overflow-x-hidden;
+    background: linear-gradient(to bottom right, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+  }
+
+  /* Fix for date picker icon visibility in dark mode */
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+  }
+
+
+  /* Fix for dark mode select options */
+  select option {
+    background-color: #1a1a2e;
+    /* Dark background matching theme */
+    color: white;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-surface backdrop-filter backdrop-blur-lg border border-border shadow-glass;
+  }
+
+  .glass-card {
+    @apply bg-surface backdrop-blur-md border border-white/10 rounded-xl shadow-lg transition-all duration-300 hover:bg-surfaceHighlight hover:shadow-neon hover:border-primary/50;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+}
